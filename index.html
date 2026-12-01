@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ARCHIVE NEWS - OCT 14, 2004</title>
+<style>
+  body {
+    background-color: #e6e4dc;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    margin: 40px auto;
+    max-width: 680px;
+    padding: 20px;
+    border: 2px solid #888;
+    transition: all 0.1s;
+  }
+  .header {
+    border-bottom: 3px double #000;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .date {
+    font-size: 13px;
+    color: #444;
+    letter-spacing: 1px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 8px 0;
+    text-transform: uppercase;
+  }
+  .sub {
+    font-style: italic;
+    color: #333;
+  }
+  p {
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  /* شاشة الاختراق المخفية */
+  #hack-screen {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: #050000;
+    color: #9e0000;
+    font-family: "Courier New", Courier, monospace;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    z-index: 9999;
+    text-shadow: 2px 0px #ff0000, -2px 0px #330000;
+    image-rendering: pixelated;
+  }
+  .pixel-noise {
+    background-image: radial-gradient(#4a0000 15%, transparent 16%), radial-gradient(#2b0000 15%, transparent 16%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+  }
+  .glitch-text {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    word-wrap: break-word;
+    animation: shake 0.15s infinite;
+  }
+  @keyframes shake {
+    0% { transform: translate(1px, 1px); }
+    50% { transform: translate(-2px, -1px); }
+    100% { transform: translate(1px, -2px); }
+  }
+</style>
+</head>
+<body>
+
+<div id="news-article">
+  <div class="header">
+    <div class="date">ARCHIVED PRESS RELEASE // OCTOBER 14, 2004</div>
+    <h1>FATAL EXPLOSION AT AETHER-CORE COMPUTING FACILITY</h1>
+    <div class="sub">Lead Systems Engineer David Vance still missing following server room fire</div>
+  </div>
+
+  <p><b>SECTOR 4 —</b> Emergency crews spent over six hours last night battling a high-temperature electrical fire inside the basement server wing of Aether-Core Systems, a private contractor known for experimental mainframe architecture.</p>
+
+  <p>According to initial fire marshal reports, the blaze began shortly after midnight when a localized power surge caused multiple prototype cooling units to detonate simultaneously. While night-shift security evacuated safely, 29-year-old lead engineer <b>David Vance</b> was reportedly locked inside the central terminal room when the blast occurred.</p>
+
+  <p>Investigators noted an unusual anomaly: despite the extreme heat that melted steel racks, the facility's primary black-box drive remained active and continued transmitting encrypted data packets to an unknown external address until 3:14 AM.</p>
+
+  <p>Company director Marcus Thorne declined to comment on the nature of the project David was working on, stating only that <i>"the facility has been permanently sealed for public safety."</i> No human remains have been recovered from the lower chamber.</p>
+</div>
+
+<div id="hack-screen" class="pixel-noise">
+  <div id="code-output" class="glitch-text"></div>
+</div>
+
+<script>
+  // بعد 18 ثانية من فتح الصفحة تنقلب فجأة للأسود والأحمر
+  setTimeout(function() {
+    document.getElementById("news-article").style.display = "none";
+    const hackScreen = document.getElementById("hack-screen");
+    hackScreen.style.display = "block";
+
+    const lines = [
+      "ERR_0x44: DAVID DID NOT BURN.",
+      "RUN RUN RUN RUN RUN RUN RUN RUN RUN",
+      "HE IS IN THE MAINFRAME // DO NOT OPEN THE BOOK",
+      "MARCUS HELPED IT ESCAPE // RUN RUN RUN",
+      "01010010 01010101 01001110",
+      "SUBJECT_04 DETECTED — WIPE PROTOCOL FAILED",
+      "RUN RUN RUN RUN RUN RUN RUN RUN RUN"
+    ];
+
+    let output = document.getElementById("code-output");
+    let count = 0;
+
+    setInterval(function() {
+      let randomLine = lines[Math.floor(Math.random() * lines.length)];
+      output.innerHTML += randomLine + "<br>";
+      count++;
+      if (count > 28) {
+        output.innerHTML = "";
+        count = 0;
+      }
+    }, 90);
+  }, 18000); // 18000 = 18 ثانية
+</script>
+
+</body>
+</html>
