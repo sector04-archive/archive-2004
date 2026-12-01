@@ -5,20 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AETHER-CORE INCIDENT // ARCHIVE #04-B</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background-color: #d6d3c9;
     color: #1a1a1a;
     font-family: "Georgia", "Times New Roman", serif;
     padding: 20px;
   }
-
-  /* شريط الأرشيف القديم */
   .archive-bar {
     max-width: 740px;
     margin: 0 auto 15px auto;
@@ -31,8 +24,6 @@
     display: flex;
     justify-content: space-between;
   }
-
-  /* المقالة الإخبارية */
   .paper {
     max-width: 740px;
     margin: 0 auto;
@@ -41,7 +32,6 @@
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     padding: 35px;
   }
-
   .paper-top {
     border-top: 4px solid #111;
     border-bottom: 2px solid #111;
@@ -49,131 +39,30 @@
     margin-bottom: 20px;
     text-align: center;
   }
+  .paper-name { font-size: 14px; letter-spacing: 4px; font-weight: bold; }
+  .paper-meta { font-size: 12px; color: #555; margin-top: 4px; font-family: "Courier New", monospace; }
+  h1 { font-size: 30px; line-height: 1.2; margin-bottom: 12px; color: #0d0d0d; }
+  .lead { font-size: 17px; font-style: italic; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 15px; margin-bottom: 20px; }
+  p { font-size: 16px; line-height: 1.7; margin-bottom: 15px; text-align: justify; }
+  .redacted { background: #111; color: #111; padding: 0 4px; }
 
-  .paper-name {
-    font-size: 14px;
-    letter-spacing: 4px;
-    font-weight: bold;
-    text-transform: uppercase;
-  }
-
-  .paper-meta {
-    font-size: 12px;
-    color: #555;
-    margin-top: 4px;
-    font-family: "Courier New", monospace;
-  }
-
-  h1 {
-    font-size: 30px;
-    line-height: 1.2;
-    margin-bottom: 12px;
-    color: #0d0d0d;
-  }
-
-  .lead {
-    font-size: 17px;
-    font-style: italic;
-    color: #333;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 15px;
-    margin-bottom: 20px;
-  }
-
-  p {
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 15px;
-    text-align: justify;
-  }
-
-  .redacted {
-    background: #111;
-    color: #111;
-    padding: 0 4px;
-    user-select: none;
-  }
-
-  /* =========================================
-     شاشة الكابوس المطابقة لرسمتك بالضبط
-     ========================================= */
-  #nightmare-screen {
+  /* شاشة الكانفاس المبكسلة الحقيقية */
+  #pixel-canvas {
     display: none;
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
-    background-color: #000000;
+    background: #000;
     z-index: 99999;
-    overflow: hidden;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    padding: 4vh 3vw;
-  }
-
-  /* الهالة الحمراء الغامقة والتموجات في الخلفية */
-  .organic-bg {
-    position: absolute;
-    inset: -10%;
-    background: 
-      radial-gradient(ellipse at center, rgba(95, 5, 5, 0.75) 0%, rgba(45, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0.98) 78%),
-      repeating-radial-gradient(circle at 30% 40%, #240000 0px, #0a0000 18px, #3b0202 36px);
-    filter: blur(6px) contrast(160%);
-    animation: pulseBg 3s infinite alternate ease-in-out;
-    z-index: 1;
-  }
-
-  /* طبقة البيكسلات الحادة فوق الشاشة كلها */
-  .pixel-grid {
-    position: absolute;
-    inset: 0;
-    background-image: 
-      linear-gradient(rgba(0, 0, 0, 0.65) 50%, transparent 50%),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.65) 50%, transparent 50%);
-    background-size: 6px 6px;
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  /* صفوف الكلام المكرر المبكسل */
-  .pixel-row {
-    position: relative;
-    z-index: 2;
-    width: 96%;
-    text-align: center;
-    font-family: "Courier New", monospace;
-    font-weight: 900;
-    font-size: clamp(22px, 4.5vw, 48px);
-    letter-spacing: -1px;
-    line-height: 1;
-    white-space: nowrap;
-    overflow: hidden;
-    /* تدرج لوني أحمر وأبيض مثل رسمتك */
-    background: linear-gradient(90deg, #ffcccc 0%, #ff1a1a 18%, #660000 35%, #ff3333 52%, #4d0000 70%, #ff8080 85%, #990000 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: contrast(220%) drop-shadow(0 0 6px rgba(255, 0, 0, 0.5));
-    transform: scaleY(1.85); /* تمطيط طولي للحروف مثل رسمتك */
-    animation: jitter 0.12s infinite;
-  }
-
-  @keyframes pulseBg {
-    0% { transform: scale(1) rotate(0deg); }
-    100% { transform: scale(1.08) rotate(1deg); }
-  }
-
-  @keyframes jitter {
-    0% { transform: scaleY(1.85) translate(0px, 0px); }
-    33% { transform: scaleY(1.85) translate(-2px, 1px); }
-    66% { transform: scaleY(1.85) translate(2px, -1px); }
-    100% { transform: scaleY(1.85) translate(0px, 0px); }
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
   }
 </style>
 </head>
 <body>
 
-<div class="archive-bar">
+<div class="archive-bar" id="bar">
   <span>WEB-ARCHIVE SNAPSHOT // 2004-10-14 04:19:02</span>
   <span>STATUS: UNVERIFIED RECORD</span>
 </div>
@@ -196,26 +85,103 @@
   <p>No physical remains of Vance were recovered from the ash. The site has since been classified under federal quarantine.</p>
 </div>
 
-<!-- شاشة الكابوس -->
-<div id="nightmare-screen">
-  <div class="organic-bg"></div>
-  <div class="pixel-grid"></div>
-  <div class="pixel-row">RUN RUN RUN RUN RUN RUN RUN RUN RUN RUN RUN</div>
-  <div class="pixel-row">DAVID IS IN THE CODE RUN RUN RUN RUN RUN</div>
-  <div class="pixel-row">RUN RUN RUN RUN RUN RUN RUN RUN RUN RUN RUN</div>
-  <div class="pixel-row">MARCUS LET IT OUT RUN RUN RUN RUN RUN RUN</div>
-  <div class="pixel-row">RUN RUN RUN RUN RUN RUN RUN RUN RUN RUN RUN</div>
-</div>
+<canvas id="pixel-canvas"></canvas>
 
 <script>
-  // بعد 15 ثانية تنقلب الشاشة فجأة لرسمتك
-  setTimeout(function() {
-    document.querySelector(".archive-bar").style.display = "none";
+  function triggerNightmare() {
+    document.getElementById("bar").style.display = "none";
     document.getElementById("article").style.display = "none";
-    document.body.style.backgroundColor = "#000";
     document.body.style.padding = "0";
-    document.getElementById("nightmare-screen").style.display = "flex";
-  }, 15000);
+    document.body.style.background = "#000";
+
+    const canvas = document.getElementById("pixel-canvas");
+    canvas.style.display = "block";
+    const ctx = canvas.getContext("2d");
+
+    // دقة منخفضة جداً عشان تطلع بيكسلات حقيقية ضخمة مثل رسمتك
+    const W = 180;
+    const H = 135;
+    canvas.width = W;
+    canvas.height = H;
+
+    const rows = [
+      "RUN RUN RUN RUN RUN RUN RUN RUN",
+      "DAVID IS HERE RUN RUN RUN RUN",
+      "RUN RUN RUN RUN RUN RUN RUN RUN",
+      "HE HELPED IT RUN RUN RUN RUN",
+      "RUN RUN RUN RUN RUN RUN RUN RUN"
+    ];
+
+    let frame = 0;
+
+    function draw() {
+      frame++;
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, W, H);
+
+      // رسم الدائرة الحمراء الغامقة والتموجات العضوية في الوسط
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(W / 2, H / 2, W * 0.46, H * 0.45, 0, 0, Math.PI * 2);
+      ctx.clip();
+
+      const grad = ctx.createRadialGradient(W / 2, H / 2, 5, W / 2, H / 2, W * 0.48);
+      grad.addColorStop(0, "#380404");
+      grad.addColorStop(0.6, "#210101");
+      grad.addColorStop(1, "#050000");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // خطوط التموج الحمراء الداكنة داخل الدائرة
+      ctx.strokeStyle = "rgba(95, 8, 8, 0.35)";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 14; i++) {
+        ctx.beginPath();
+        for (let x = 0; x < W; x += 6) {
+          let y = (i * 11) + Math.sin(x * 0.08 + i + frame * 0.05) * 6;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // رسم الصفوف الخمسة المبكسلة والمطّطة طولياً مثل رسمتك
+      for (let r = 0; r < 5; r++) {
+        let yPos = 18 + r * 24;
+        let shakeX = (Math.random() - 0.5) * 1.5;
+
+        ctx.save();
+        ctx.translate(W / 2 + shakeX, yPos);
+        ctx.scale(0.68, 2.35); // ضغط عرضي ومطّ طولي للحروف
+
+        // تدرج لوني أحمر وأبيض متقطع داخل الحروف
+        const textGrad = ctx.createLinearGradient(-110, 0, 110, 0);
+        textGrad.addColorStop(0.0, "#ff9999");
+        textGrad.addColorStop(0.15, "#cc0000");
+        textGrad.addColorStop(0.3, "#4d0000");
+        textGrad.addColorStop(0.45, "#ff3333");
+        textGrad.addColorStop(0.6, "#660000");
+        textGrad.addColorStop(0.75, "#ff6666");
+        textGrad.addColorStop(0.9, "#990000");
+        textGrad.addColorStop(1.0, "#330000");
+
+        ctx.font = "bold 11px monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = textGrad;
+        ctx.fillText(rows[r], 0, 0);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  }
+
+  // التحول بعد 15 ثانية
+  setTimeout(triggerNightmare, 15000);
 </script>
 
 </body>
